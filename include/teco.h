@@ -59,6 +59,7 @@ typedef long int_t;                 ///< Size of m and n arguments
 typedef size_t uint_t;              ///< Use largest possible unsigned int
 
 #define INT_T_MIN   LONG_MIN        ///< Most negative value for int_t
+#define INT_T_MAX   LONG_MAX        ///< Most positive value for int_t
 
 #define FORMAT_DEC  "%ld"           ///< Decimal format for an int_t
 #define FORMAT_HEX  "%lx"           ///< Hexadecimal format for an int_t
@@ -74,6 +75,7 @@ typedef int int_t;                  ///< Size of m and n arguments
 typedef unsigned int uint_t;        ///< Use regular unsigned int
 
 #define INT_T_MIN   INT_MIN         ///< Most negative value for int_t
+#define INT_T_MAX   INT_MAX         ///< Most positive value for int_t
 
 #define FORMAT_DEC  "%d"            ///< Decimal format for an int_t
 #define FORMAT_HEX  "%x"            ///< Hexadecimal format for an int_t
