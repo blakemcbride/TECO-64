@@ -798,7 +798,7 @@ void set_dot(int_t dot)
     }
     else
     {
-        int delta = dot - eb.t.dot;     // How much are we moving?
+        int_t delta = dot - eb.t.dot;   // How much are we moving?
 
         if (delta == 1)                 // Moving one character forward?
         {
@@ -846,11 +846,11 @@ void set_dot(int_t dot)
             eb.t.lastc = read_edit(-1);
             eb.t.c     = read_edit(0);
             eb.t.nextc = read_edit(1);
-            eb.t.pos   += delta;
+            int_t pos  = eb.t.pos + delta;
 
             //  If we moved to a new line, recalculate line position and length.
 
-            if (eb.t.pos < 0 || eb.t.pos >= eb.t.len)
+            if (pos < 0 || pos >= eb.t.len)
             {
                 int_t prev = prev_line(0);
 
@@ -861,7 +861,7 @@ void set_dot(int_t dot)
                 {
                     if (delta < 0)
                     {
-                        for (int i = 0; i < -delta; ++i)
+                        for (int_t i = 0; i < -delta; ++i)
                         {
                             int c = read_edit(i);
 
@@ -873,7 +873,7 @@ void set_dot(int_t dot)
                     }
                     else
                     {
-                        for (int i = -delta; i < 0; ++i)
+                        for (int_t i = -delta; i < 0; ++i)
                         {
                             int c = read_edit(i);
 
@@ -884,6 +884,10 @@ void set_dot(int_t dot)
                         }
                     }
                 }
+            }
+            else
+            {
+                eb.t.pos = (int)pos;    // Still on the same line
             }
         }
     }
